@@ -1,0 +1,17 @@
+{
+  "name": "yt-sermon-to-podcast",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.0.1",
+    "@google/generative-ai": "^0.24.1",
+    "zod": "^4.3.6"
+  }
+}
