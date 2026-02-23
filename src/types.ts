@@ -16,3 +16,9 @@ export interface SermonTimestamps {
   preacherName?: string;
   sermonTitle?: string;
 }
+
+export interface SermonMetadata {
+  kirchenjahr: string;
+  prediger?: string;
+  titel?: string;
+}

@@ -11,7 +11,7 @@ const SermonTimestampsSchema = z.object({
 
 const PROMPT = `Du bist ein Experte für evangelische Gottesdienste. Analysiere das folgende Transkript eines Gottesdienst-Livestreams.
 
-Finde den Beginn und das Ende der **Predigt** (nicht Lesung, nicht Gebet, nicht Lied).
+Finde den Beginn und das Ende der **Predigt** (nicht Lesung, nicht Gebet, nicht Lied; schaue aber, dass, wenn die Predigt mit der Lesung des Predigttextes oder dem Kanzelgruß beginnt, die noch dabei sind).
 
 Die Predigt beginnt typischerweise nach einer Schriftlesung mit Worten wie "Liebe Gemeinde" und endet oft mit "Amen" oder einem Segen vor dem nächsten Lied.
 
@@ -23,7 +23,7 @@ Transkript:
 `;
 
 export async function extractSermonTimestamps(
-  transcriptText: string
+  transcriptText: string,
 ): Promise<SermonTimestamps> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -32,7 +32,7 @@ export async function extractSermonTimestamps(
 
   const genAI = new GoogleGenerativeAI(apiKey);
   const model = genAI.getGenerativeModel({
-    model: "gemini-2.0-flash",
+    model: "gemini-2.5-flash",
     generationConfig: {
       responseMimeType: "application/json",
       responseSchema: {
